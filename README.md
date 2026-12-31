@@ -12,7 +12,7 @@
 | FURNITURE Add-On by XP GAMES / `furniture-xp-games` | 1.0.49 | [下载](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/furniture-xp-games/releases/FURNITURE%20Add-On%20by%20XP%20GAMES-zh_CN.mcaddon) | 汉化发布包；使用 minify 构建 |
 | Mowzie's Mobs / `mowzie-s-mobs-add-on-1.2` | 1.0.11 | [下载](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/mowzie-s-mobs-add-on-1.2/releases/Mowzie%27s%20Mobs%20Add-On%201.2-zh_CN-1.0.11.mcaddon) | [正式版说明](addons/mowzie-s-mobs-add-on-1.2/releases/1.0.11.md)；隔离 BDS 对照及部署验证 |
 | RLCraft Bedrock Edition / `rlcraft-bedrock-edition-1.3` | 1.0.26 | [下载](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/rlcraft-bedrock-edition-1.3/releases/RLCraft%20Bedrock%20Edition%201.3-zh_CN-1.0.26.mcaddon) | [正式版说明](addons/rlcraft-bedrock-edition-1.3/releases/1.0.26.md)；feature 专项对照及部署验证 |
-| Biomes O’ Plenty / `biomes-o-plenty` | 1.0.12 | [下载](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/biomes-o-plenty/releases/Biomes-O-Plenty-zh_CN-v1.0.12.mcaddon) | [正式版说明](addons/biomes-o-plenty/releases/1.0.12.md)；生长专项对照及部署记录 |
+| Biomes O’ Plenty / `biomes-o-plenty` | 1.0.13 | [下载](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/biomes-o-plenty/releases/Biomes-O-Plenty-zh_CN-v1.0.13.mcaddon) | [正式版说明](addons/biomes-o-plenty/releases/1.0.13.md)；粒子缓存修复与回归测试 |
 | 独立弓箭补丁 / `bow-critical-cap-unlock` | 0.1.1 候选 | [下载候选](https://raw.githubusercontent.com/zenvor/minecraft-bedrock-addons/master/addons/bow-critical-cap-unlock/releases/bow-critical-cap-unlock-with-ordering-26.40plus-0.1.1.mcaddon) | [兼容范围与限制](addons/bow-critical-cap-unlock/README.txt)；静态验证，0.1.1 未游戏实测 |
 
 RLCraft、BOP、Mowzie 的 SHA-256 见各自 `releases/*.sha256` 和发布说明；弓箭候选见 [SHA256SUMS](addons/bow-critical-cap-unlock/releases/SHA256SUMS-26.40plus-0.1.1)。两款家具当前没有独立校验文件。最低引擎版本不代表所有后续版本或客户端网络协议均已兼容。
@@ -66,11 +66,11 @@ python3 addons/rlcraft-bedrock-edition-1.3/tools/pack.py --ref HEAD
 ### Biomes O’ Plenty
 
 ```sh
-node --test addons/biomes-o-plenty/tools/sapling-space.test.mjs
+node --test addons/biomes-o-plenty/tools/*.test.mjs
 python3 addons/biomes-o-plenty/tools/pack.py
 ```
 
-专用打包工具读取当前 `source/`，固定针对 1.0.12 检查版本和依赖、逐文件验证归档并双次构建比较，输出 `dist/Biomes-O-Plenty-zh_CN-v1.0.12.mcaddon`。修改发布版本时还需同步工具中的固定版本约束。
+专用打包工具读取当前 `source/`，固定针对 1.0.13 检查版本和依赖、逐文件验证归档并双次构建比较，输出 `dist/Biomes-O-Plenty-zh_CN-v1.0.13.mcaddon`。修改发布版本时还需同步工具中的固定版本约束。
 
 ### 独立弓箭补丁
 
@@ -86,7 +86,7 @@ npm run pack:bow
 
 - **Mowzie 1.0.11**：清理失效实体引用与同 ID 重复项，修复雕刻师无攻击者环境伤害异常；完成原版/候选隔离 BDS 对照，2026-11-06 部署。专项测试支持修复有效，尚不能确认 2026-11-05 Watchdog 的精确直接根因或长期稳定性。
 - **RLCraft 1.0.26**：修正 139 个 feature 中的 BOP 树叶引用，完成隔离 BDS 白名单专项对照，2026-11-05 部署。BOP 的 14 个旧结构未改，完整大结构、客户端及长期运行不属于该专项验收。
-- **BOP 1.0.12**：树苗净空检查使用原生体积查询，保留生长规则；正式包与 2026-11-04 已部署候选逐字节一致。专项生长验证、退出诊断和历史内容错误分别记录在发布说明中。
+- **BOP 1.0.13**：修复粒子缓存持续保留已淘汰坐标的问题。25 万次模拟随机刻与树苗回归测试通过，长期运行效果待观察。
 - **弓箭 0.1.1 候选**：完整覆盖 `minecraft:arrow`，解除旧定义的 10 点暴击上限，保留原生伤害计算，无脚本补伤。目标最低引擎为 1.26.40，可能覆盖其他包的同名箭特性；最低版本和格式的静态检查不等于游戏验收或未来版本兼容保证。
 
 弓箭候选内含 BP 和无贴图排序 RP，RP 单向依赖 BP。部署须同步两包及世界引用，核对实际行为包栈中补丁位于 RLCraft 前；详见 [审查记录](addons/bow-critical-cap-unlock/REVIEW-0.1.1.txt) 和[静态验证结果](addons/bow-critical-cap-unlock/bow-cap-unlock-2640-validation.json)。

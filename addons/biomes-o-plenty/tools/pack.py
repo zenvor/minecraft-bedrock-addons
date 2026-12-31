@@ -50,7 +50,7 @@ def main():
         packs[kind] = files
     manifests = {kind: json.loads(files["manifest.json"]) for kind, files in packs.items()}
     version = manifests["behavior-pack"]["header"]["version"]
-    check(version == [1, 0, 12], "Expected release version 1.0.12")
+    check(version == [1, 0, 13], "Expected release version 1.0.13")
     for kind, manifest in manifests.items():
         check(manifest["header"]["version"] == version, "Header version mismatch")
         other = manifests["resource-pack" if kind == "behavior-pack" else "behavior-pack"]
@@ -61,18 +61,18 @@ def main():
                 check(module["version"] == version, "Module version mismatch")
             if module["type"] == "script":
                 check(module["entry"] in packs[kind], "Script entry missing")
-    inner = {f"BOP-{kind}-1.0.12-candidate.mcpack": archive_bytes(files)
+    inner = {f"BOP-{kind}-1.0.13.mcpack": archive_bytes(files)
              for kind, files in packs.items()}
     output = archive_bytes(inner)
-    rebuilt = archive_bytes({f"BOP-{kind}-1.0.12-candidate.mcpack": archive_bytes(files)
+    rebuilt = archive_bytes({f"BOP-{kind}-1.0.13.mcpack": archive_bytes(files)
                              for kind, files in packs.items()})
     check(output == rebuilt, "Reproducibility failure")
-    destination = ROOT / "dist/Biomes-O-Plenty-zh_CN-v1.0.12.mcaddon"
+    destination = ROOT / "dist/Biomes-O-Plenty-zh_CN-v1.0.13.mcaddon"
     destination.parent.mkdir(parents=True, exist_ok=True)
     if destination.exists():
         check(destination.read_bytes() == output, "Refusing to overwrite a different release")
     destination.write_bytes(output)
-    staging = ROOT / ".build/bop-release-1.0.12"
+    staging = ROOT / ".build/bop-release-1.0.13"
     staging.mkdir(parents=True, exist_ok=True)
     for name, content in inner.items():
         (staging / name).write_bytes(content)
